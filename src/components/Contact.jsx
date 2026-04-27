@@ -114,33 +114,33 @@ export default function Contact() {
                 Contact Info
               </h3>
               <div className="space-y-4">
-                {contactLinks.map(link => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 
-                               transition-colors duration-200 group"
-                  >
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0
-                                    transition-colors duration-200"
-                         style={{ background: link.color + '15', color: link.color }}>
-                      {link.icon}
-                    </div>
-                    <div>
-                      <div className="text-xs text-gray-400 dark:text-gray-500 font-mono">{link.label}</div>
-                      <div className="text-sm font-medium text-gray-700 dark:text-gray-300 
-                                      group-hover:text-accent transition-colors truncate max-w-[180px]">
-                        {link.value}
+                {contactLinks.map(link => {
+                  const isExternal = link.href.startsWith('http')
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-colors duration-200 group cursor-pointer"
+                    >
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-200"
+                           style={{ background: link.color + '15', color: link.color }}>
+                        {link.icon}
                       </div>
-                    </div>
-                    <svg className="w-4 h-4 text-gray-400 group-hover:text-accent ml-auto transition-colors"
-                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
-                ))}
+                      <div>
+                        <div className="text-xs text-gray-400 dark:text-gray-500 font-mono">{link.label}</div>
+                        <div className="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-accent transition-colors truncate max-w-[180px]">
+                          {link.value}
+                        </div>
+                      </div>
+                      <svg className="w-4 h-4 text-gray-400 group-hover:text-accent ml-auto transition-colors"
+                           fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  )
+                })}
               </div>
             </div>
 
