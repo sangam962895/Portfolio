@@ -92,7 +92,7 @@ export default function About() {
                 </div>
                 <div>
                   <div className="font-display font-semibold text-gray-900 dark:text-white text-sm">info.sangamgupta@gmail.com</div>
-                  <a href="mailto:info.sangamgupta@gmail.com" className="text-accent text-xs mt-0.5 hover:underline">Send email →</a>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info.sangamgupta@gmail.com&su=Portfolio%20Inquiry&body=Hi%20Sangam,%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" className="text-accent text-xs mt-0.5 hover:underline">Send email →</a>
                 </div>
               </div>
             </div>

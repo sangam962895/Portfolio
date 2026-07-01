@@ -17,7 +17,7 @@ export default function Footer() {
               <span className="font-display font-bold text-surface-900 text-lg">S</span>
             </div>
             <div>
-              <div className="font-display font-semibold text-gray-900 dark:text-white">Sangam Kumar Gupta</div>
+              <div className="font-display font-semibold text-gray-900 dark:text-white">Sangam Kumar Gupt</div>
               <div className="text-xs text-gray-500 dark:text-gray-500 font-mono">AI/ML Engineer</div>
             </div>
           </div>
@@ -68,7 +68,9 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="mailto:info.sangamgupta@gmail.com"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=info.sangamgupta@gmail.com&su=Portfolio%20Inquiry&body=Hi%20Sangam,%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-9 h-9 rounded-xl border border-gray-200 dark:border-white/10 
                          flex items-center justify-center text-gray-500 dark:text-gray-400
                          hover:border-accent hover:text-accent transition-all duration-200"
@@ -95,7 +97,7 @@ export default function Footer() {
         {/* Bottom row */}
         <div className="section-divider my-6" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-gray-400 dark:text-gray-600">
-          <span>© {year} Sangam Kumar Gupta. All rights reserved.</span>
+          <span>© {year} Sangam Kumar Gupt. All rights reserved.</span>
           <span className="flex items-center gap-1.5">
             Built with
             <span className="text-red-400">♥</span>

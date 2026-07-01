@@ -1,5 +1,88 @@
+import { useEffect, useState } from 'react'
+
 export default function GitHubStats() {
   const username = 'sangam962895'
+  const [stats, setStats] = useState(null)
+  const [repos, setRepos] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchGitHubData = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+
+        // Fetch user profile data
+        const userResponse = await fetch(`https://api.github.com/users/${username}`)
+        if (!userResponse.ok) throw new Error('Failed to fetch user data')
+        const userData = await userResponse.json()
+
+        // Fetch repositories
+        const reposResponse = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`)
+        if (!reposResponse.ok) throw new Error('Failed to fetch repositories')
+        const reposData = await reposResponse.json()
+
+        // Filter public repos only
+        const publicRepos = reposData.filter(repo => !repo.private)
+
+        // Get top languages from repositories
+        const languageMap = {}
+        publicRepos.forEach(repo => {
+          if (repo.language) {
+            languageMap[repo.language] = (languageMap[repo.language] || 0) + 1
+          }
+        })
+        const topLanguages = Object.entries(languageMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([lang]) => lang)
+          .join(', ')
+
+        // Count AI-related repos (by keywords in name/description)
+        const aiProjects = publicRepos.filter(repo => {
+          const text = `${repo.name} ${repo.description || ''}`.toLowerCase()
+          return text.includes('ai') || text.includes('ml') || text.includes('machine learning') || text.includes('deep learning')
+        }).length
+
+        setStats({
+          publicRepos: publicRepos.length,
+          followers: userData.followers,
+          following: userData.following,
+          gists: userData.public_gists,
+          bio: userData.bio,
+          avatar: userData.avatar_url,
+          topLanguages: topLanguages || 'Multiple',
+          aiProjects: aiProjects,
+        })
+
+        // Get recent repos (sorted by update date)
+        const recentRepos = publicRepos
+          .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+          .slice(0, 6)
+        setRepos(recentRepos)
+
+        setLoading(false)
+      } catch (err) {
+        console.error('GitHub API error:', err)
+        setError(err.message)
+        setLoading(false)
+      }
+    }
+
+    fetchGitHubData()
+  }, [])
+
+  const StatCard = ({ label, value, icon, loading: isLoading }) => (
+    <div className="glass-card-light p-5 rounded-2xl text-center 
+                     hover:-translate-y-1 transition-transform duration-300">
+      <div className="text-2xl mb-2">{icon}</div>
+      <div className="font-display font-bold text-xl text-gray-900 dark:text-white">
+        {isLoading ? '...' : value}
+      </div>
+      <div className="text-xs text-gray-500 dark:text-gray-500 font-mono mt-1">{label}</div>
+    </div>
+  )
 
   return (
     <section id="github" className="py-24 relative bg-gray-50/50 dark:bg-surface-800/30">
@@ -14,22 +97,39 @@ export default function GitHubStats() {
           </p>
         </div>
 
+        {error && (
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+            <p className="text-red-600 dark:text-red-400 text-sm">Failed to load GitHub data. Please try again later.</p>
+          </div>
+        )}
+
         <div className="space-y-6 reveal delay-100">
           {/* Stats cards row */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { label: 'Public Repos', value: '10+', icon: '📁' },
-              { label: 'Languages', value: 'Python, JS', icon: '💻' },
-              { label: 'AI Projects', value: '3', icon: '🤖' },
-              { label: 'Contributions', value: 'Active', icon: '📈' },
-            ].map((stat) => (
-              <div key={stat.label} className="glass-card-light p-5 rounded-2xl text-center 
-                                               hover:-translate-y-1 transition-transform duration-300">
-                <div className="text-2xl mb-2">{stat.icon}</div>
-                <div className="font-display font-bold text-xl text-gray-900 dark:text-white">{stat.value}</div>
-                <div className="text-xs text-gray-500 dark:text-gray-500 font-mono mt-1">{stat.label}</div>
-              </div>
-            ))}
+            <StatCard
+              label="Public Repos"
+              value={stats?.publicRepos || 0}
+              icon="📁"
+              loading={loading}
+            />
+            <StatCard
+              label="Top Languages"
+              value={stats?.topLanguages || '...'}
+              icon="💻"
+              loading={loading}
+            />
+            <StatCard
+              label="AI/ML Projects"
+              value={stats?.aiProjects || 0}
+              icon="🤖"
+              loading={loading}
+            />
+            <StatCard
+              label="Followers"
+              value={stats?.followers || 0}
+              icon="👥"
+              loading={loading}
+            />
           </div>
 
           {/* GitHub readme stats images */}
@@ -74,6 +174,51 @@ export default function GitHubStats() {
               loading="lazy"
             />
           </div>
+
+          {/* Recent Repositories */}
+          {repos.length > 0 && (
+            <div className="mt-8">
+              <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">Recent Repositories</h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {repos.map(repo => (
+                  <a
+                    key={repo.id}
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-card-light p-4 rounded-2xl hover:-translate-y-1 transition-all duration-300 group"
+                  >
+                    <div className="flex items-start justify-between mb-2">
+                      <h4 className="font-display font-semibold text-gray-900 dark:text-white text-sm group-hover:text-accent transition-colors truncate">
+                        {repo.name}
+                      </h4>
+                      {repo.private && (
+                        <span className="text-xs bg-accent/20 text-accent px-2 py-1 rounded ml-2 flex-shrink-0">private</span>
+                      )}
+                    </div>
+                    {repo.description && (
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2">
+                        {repo.description}
+                      </p>
+                    )}
+                    <div className="flex items-center justify-between text-xs text-gray-400">
+                      {repo.language && (
+                        <span className="flex items-center gap-1">
+                          <span className="w-2 h-2 rounded-full bg-accent" />
+                          {repo.language}
+                        </span>
+                      )}
+                      {repo.stargazers_count > 0 && (
+                        <span className="flex items-center gap-1">
+                          ⭐ {repo.stargazers_count}
+                        </span>
+                      )}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* CTA */}
           <div className="text-center pt-4">

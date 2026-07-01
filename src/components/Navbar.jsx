@@ -88,7 +88,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
               onClick={(e) => { e.preventDefault(); handleNav('#contact') }}
               className="hidden sm:flex btn-primary py-2 px-4 text-xs"
             >
-              Hire Me
+              Let's Connect
             </a>
 
             {/* Mobile hamburger */}
@@ -123,7 +123,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             <div className="pt-2 border-t border-gray-200/50 dark:border-white/5 mt-2">
               <a href="#contact" onClick={(e) => { e.preventDefault(); handleNav('#contact') }} 
                  className="btn-primary w-full justify-center mt-2">
-                Hire Me
+                Let's Connect
               </a>
             </div>
           </div>

@@ -1,4 +1,4 @@
-# Sangam Kumar Gupta — Portfolio
+# Sangam Kumar Gupt — Portfolio
 
 A modern, responsive AI/ML Engineer portfolio built with **React + Vite + Tailwind CSS**.
 
@@ -121,4 +121,4 @@ sangam-portfolio/
 
 ---
 
-Built with ❤️ by Sangam Kumar Gupta
+Built with ❤️ by Sangam Kumar Gupt

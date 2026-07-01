@@ -55,7 +55,7 @@ export default function Hero() {
               <br />
               <span className="text-accent">Kumar</span>
               <br />
-              Gupta
+              Gupt
             </h1>
 
             {/* Typing title */}
@@ -173,19 +173,11 @@ export default function Hero() {
                               shadow-2xl shadow-accent/10 animate-float">
                 <img
                   src="/sangam.jpg"
-                  alt="Sangam Kumar Gupta"
+                  alt="Sangam Kumar Gupt"
                   className="w-full h-full object-cover object-top"
                 />
                 {/* Overlay gradient at bottom */}
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-900/80 to-transparent" />
-                
-                {/* Name overlay */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="bg-surface-900/80 backdrop-blur-sm rounded-xl px-3 py-2 border border-white/10">
-                    <div className="font-display font-semibold text-white text-sm">Sangam Kumar Gupta</div>
-                    <div className="text-accent text-xs font-mono">AI/ML Engineer</div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

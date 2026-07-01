@@ -34,7 +34,7 @@ export default function Loader() {
 
         {/* Name */}
         <div className="text-center">
-          <h1 className="font-display text-2xl font-bold text-white">Sangam Kumar Gupta</h1>
+          <h1 className="font-display text-2xl font-bold text-white">Sangam Kumar Gupt</h1>
           <p className="text-accent text-sm font-mono mt-1">AI/ML Engineer</p>
         </div>
 
